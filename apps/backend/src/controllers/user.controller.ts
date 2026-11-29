@@ -6,14 +6,21 @@ import {
 } from "../services/user.service.js";
 import { sendSuccess } from "../utils/apiResponse.js";
 import { AppError } from "../utils/appError.js";
+import { clearAuthCookie, setAuthCookie } from "../utils/authCookie.js";
 import type {
   OnboardUserInput,
   UpdateProfileInput,
 } from "../validators/user.validator.js";
 
 export async function onboard(req: Request, res: Response): Promise<void> {
-  const result = await onboardUser(req.body as OnboardUserInput);
-  sendSuccess(res, result, 201);
+  const { user, token } = await onboardUser(req.body as OnboardUserInput);
+  setAuthCookie(res, token);
+  sendSuccess(res, { user }, 201);
+}
+
+export function logout(_req: Request, res: Response): void {
+  clearAuthCookie(res);
+  sendSuccess(res, { message: "Logged out successfully" });
 }
 
 export async function getMe(req: Request, res: Response): Promise<void> {

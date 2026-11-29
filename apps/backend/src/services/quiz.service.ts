@@ -16,8 +16,6 @@ import type {
 import { AIQuizGenerator } from "./ai/aiQuizGenerator.service.js";
 import { createLLMProvider } from "./ai/providerFactory.js";
 
-const defaultGenerator = new AIQuizGenerator(createLLMProvider());
-
 function escapeRegex(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -26,7 +24,7 @@ function escapeRegex(value: string): string {
 export async function generateAndSaveQuiz(
   userId: string,
   input: GenerateQuizInput,
-  generator: AIQuizGenerator = defaultGenerator,
+  generator: AIQuizGenerator = new AIQuizGenerator(createLLMProvider()),
 ): Promise<PublicQuizDto> {
   const generated = await generator.generate(input);
 

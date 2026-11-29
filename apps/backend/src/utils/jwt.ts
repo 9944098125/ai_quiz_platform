@@ -17,7 +17,7 @@ function getJwtSecret(): string {
 /** Signs a session JWT for an onboarded user. */
 export function signUserToken(payload: AuthenticatedUser): string {
   const options: SignOptions = {
-    expiresIn: env.jwtExpiresIn as SignOptions["expiresIn"],
+    expiresIn: (env.jwtExpiresIn || "7d") as SignOptions["expiresIn"],
   };
   return jwt.sign(payload, getJwtSecret(), options);
 }
