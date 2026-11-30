@@ -1,9 +1,6 @@
 import "./App.css";
+import { BaseRoutes } from "./routes/base-routes";
 
 export default function App() {
-  return (
-    <div>
-      <h1>AI Powered Quiz Platform</h1>
-    </div>
-  );
+  return <BaseRoutes />;
 }
