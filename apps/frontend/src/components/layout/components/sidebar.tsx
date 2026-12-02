@@ -26,7 +26,7 @@ function Sidebar() {
             )}
           </div>
         </div>
-        <ul className="flex flex-col space-y-4 mt-6 p-4">
+        <ul className="flex flex-col space-y-4 mt-6 p-1 lg:p-2">
           {listItems?.map((i) => {
             return (
               <React.Fragment>
@@ -36,7 +36,9 @@ function Sidebar() {
                     `${isActive ? "bg-purple-600 text-white" : ""} rounded-[.6rem]`
                   }
                 >
-                  <li className="px-2 py-4 flex items-center space-x-4">
+                  <li
+                    className={`px-2 py-4 flex items-center ${isSidebarToggle ? "space-x-4" : "justify-center"}`}
+                  >
                     <div>
                       <i.icon />
                     </div>
