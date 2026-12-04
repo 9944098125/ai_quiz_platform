@@ -30,6 +30,7 @@ describe("Layout component", () => {
     const html = renderLayout({ isSidebarToggle: false });
 
     expect(html).toContain("w-18");
+    expect(html).toContain("border-r-2 border-purple-600");
     expect(html).toContain("AI Quiz Gen.");
     expect(html).toContain("Dashboard");
     expect(html).toContain("Active Outlet Content");
@@ -37,13 +38,13 @@ describe("Layout component", () => {
     expect(html).toContain("flex-col");
   });
 
-  it("expands sidebar width and shows labels when isSidebarToggle is true", () => {
+  it("expands sidebar width and reveals labels when isSidebarToggle is true", () => {
     const html = renderLayout({ isSidebarToggle: true });
 
     expect(html).toContain("w-56 lg:w-70");
     expect(html).toContain("AI Quiz Gen.");
     expect(html).toContain("Generate Quiz");
-    expect(html).toContain("block");
+    expect(html).toContain("opacity-100 visible");
     expect(html).toContain("Active Outlet Content");
   });
 });

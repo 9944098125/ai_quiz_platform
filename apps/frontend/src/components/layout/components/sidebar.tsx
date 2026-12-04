@@ -8,21 +8,26 @@ function Sidebar() {
   const { isSidebarToggle, toggleSidebar } = useUi();
   return (
     <React.Fragment>
-      <aside className="h-full w-full bg-purple-100 border-r-2 border-purple-600">
-        <div className="flex items-center justify-between space-x-2 p-3">
-          {isSidebarToggle && (
-            <p className="text-[1.4rem] md:text-[1.8rem] lg:text-[2.1rem]">
-              AI Quiz Gen.
-            </p>
-          )}
+      <aside className="h-full w-full bg-purple-900">
+        <div className="flex items-center justify-between p-3">
+          <p
+            aria-hidden={!isSidebarToggle}
+            className={`text-[1.4rem] md:text-[1.8rem] lg:text-[2.1rem] whitespace-nowrap overflow-hidden transition-all duration-800 transition-discrete ${
+              isSidebarToggle
+                ? "mr-2 max-w-52 opacity-100 visible delay-700 duration-300"
+                : "mr-0 max-w-0 opacity-0 invisible delay-0 duration-150"
+            }`}
+          >
+            AI Quiz Gen.
+          </p>
           <div
             onClick={() => toggleSidebar()}
-            className="border-2 border-purple-600 rounded-[.4rem] p-2 cursor-pointer"
+            className="shrink-0 border-2 border-white rounded-[.4rem] p-2 cursor-pointer"
           >
             {isSidebarToggle ? (
-              <ArrowLeftToLine className="text-purple-600" />
+              <ArrowLeftToLine className="text-white" />
             ) : (
-              <ArrowRightToLine className="text-purple-600" />
+              <ArrowRightToLine className="text-white" />
             )}
           </div>
         </div>
@@ -33,17 +38,17 @@ function Sidebar() {
                 <NavLink
                   to={i?.link}
                   className={({ isActive }) =>
-                    `${isActive ? "bg-purple-600 text-white" : ""} rounded-[.6rem]`
+                    `${isActive ? "border-2 border-white text-white" : "border-2 border-purple-900"} rounded-[.6rem]`
                   }
                 >
                   <li
-                    className={`px-2 py-4 flex items-center ${isSidebarToggle ? "space-x-4" : "justify-center"}`}
+                    className={`p-4 flex items-center ${isSidebarToggle ? "space-x-4" : "justify-center"}`}
                   >
                     <div>
                       <i.icon />
                     </div>
                     <p
-                      className={`text-[1.2rem] ${isSidebarToggle ? "block" : "hidden"}`}
+                      className={`text-[1.2rem] whitespace-nowrap overflow-hidden transition-all transition-discrete duration-800 ${isSidebarToggle ? "opacity-100 visible delay-700 duration-300" : "opacity-0 invisible delay-0 duration-150"}`}
                     >
                       {i?.text}
                     </p>
