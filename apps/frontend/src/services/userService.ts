@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const TOKEN = "quiz_token";
+const TOKEN = "quiz_gen_token";
 console.log(TOKEN);
 export interface UserDto {
   id: string;
@@ -11,8 +11,8 @@ export interface UserDto {
 }
 
 export interface OnboardingPayload {
-  username: string;
-  preferredTopic: string;
+  username: string | undefined;
+  preferredTopic: string | undefined;
 }
 
 const api = axios.create({
@@ -24,5 +24,6 @@ const api = axios.create({
 
 export async function onboardUser(payload: OnboardingPayload) {
   const res = await api.post("/users/onboard", payload);
-  console.log("User Onboarding Response", res);
+  console.log("User Onboarding Response", res.data.data);
+  return res.data?.data;
 }

@@ -31,29 +31,34 @@ describe("userService", () => {
     });
   });
 
-  it("posts onboarding payload to /users/onboard", async () => {
+  it("posts onboarding payload to /users/onboard and returns data payload", async () => {
     const consoleSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    const responseData = {
+      user: {
+        id: "user-1",
+        username: "alex_dev",
+        preferredTopic: "TypeScript",
+        createdAt: "2026-12-05T00:00:00.000Z",
+        updatedAt: "2026-12-05T00:00:00.000Z",
+      },
+      token: "jwt-token-123",
+    };
     const mockResponse = {
       data: {
         success: true,
-        data: {
-          user: {
-            id: "user-1",
-            username: "alex_dev",
-            preferredTopic: "TypeScript",
-          },
-        },
+        data: responseData,
       },
     };
     mockPost.mockResolvedValueOnce(mockResponse);
 
     const payload = { username: "alex_dev", preferredTopic: "TypeScript" };
-    await onboardUser(payload);
+    const result = await onboardUser(payload);
 
     expect(mockPost).toHaveBeenCalledWith("/users/onboard", payload);
+    expect(result).toEqual(responseData);
     expect(consoleSpy).toHaveBeenCalledWith(
       "User Onboarding Response",
-      mockResponse,
+      responseData,
     );
 
     consoleSpy.mockRestore();

@@ -9,24 +9,23 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useUser } from "@/hooks/useUser";
+import axios from "axios";
 import React from "react";
 import { useForm } from "react-hook-form";
-
-type Props = {
-  open: boolean;
-  setOpen: (value: boolean) => void;
-};
 
 interface OnboardingFormValues {
   username: string | undefined;
   preferredTopic: string | undefined;
 }
 
-function OnBoardingDialog(props: Props) {
-  const { open } = props;
+function OnBoardingDialog() {
+  const { user, isBootstrapping, onboard } = useUser();
 
+  const isOpen = !isBootstrapping && !user;
   const {
     register,
+    reset,
     setError,
     formState: { errors, isSubmitting },
     handleSubmit,
@@ -37,13 +36,29 @@ function OnBoardingDialog(props: Props) {
     },
   });
 
-  function submitOnboardingForm(data: OnboardingFormValues) {
+  async function submitOnboardingForm(data: OnboardingFormValues) {
     try {
-      console.log("details", data);
+      const res = await onboard(data);
+      if (res) {
+        reset();
+      }
     } catch (error) {
+      if (axios.isAxiosError(error)) {
+        const status = error.response?.status;
+        const message = error.response?.data || undefined;
+
+        if (status === 400) {
+          setError("username", {
+            type: "server",
+            message: message ?? "UserName error",
+          });
+          return;
+        }
+      }
+
       setError("root", {
         type: "server",
-        message: "Could not save your profile, Please try again...",
+        message: "An unexpected Error occurred. Please try again...",
       });
     }
   }
@@ -52,7 +67,7 @@ function OnBoardingDialog(props: Props) {
     <React.Fragment>
       <Dialog
         disablePointerDismissal
-        open={open}
+        open={isOpen}
         onOpenChange={(nextOpen, eventDetails) => {
           if (!nextOpen) {
             eventDetails?.cancel();
